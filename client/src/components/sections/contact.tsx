@@ -8,6 +8,9 @@ import { Label } from "@/components/ui/label";
 import { Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import emailjs from '@emailjs/browser';
+import { resumeData } from "@/data/resume";
+
+const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 // Initialize EmailJS with your public key from environment variable
 emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
@@ -44,7 +47,7 @@ export default function Contact() {
         from_email: formData.email,
         subject: formData.subject,
         message: formData.message,
-        to_name: "Nirakar",
+        to_name: resumeData.name.split(" ")[0],
       };
 
       const response = await emailjs.send(
@@ -107,8 +110,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <h4 className="font-medium text-sm text-gray-500 dark:text-gray-400">Email</h4>
-                      <a href="mailto:nirakarjena249@gmail.com" className="text-primary hover:underline">
-                        nirakarjena249@gmail.com
+                      <a href={`mailto:${resumeData.email}`} className="text-primary hover:underline">
+                        {resumeData.email}
                       </a>
                     </div>
                   </div>
@@ -119,8 +122,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <h4 className="font-medium text-sm text-gray-500 dark:text-gray-400">LinkedIn</h4>
-                      <a href="https://www.linkedin.com/in/nirakar-jena-ab12b518b/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                        linkedin.com/in/nirakar-jena
+                      <a href={resumeData.linkedin} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                        {displayUrl(resumeData.linkedin)}
                       </a>
                     </div>
                   </div>
@@ -131,8 +134,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <h4 className="font-medium text-sm text-gray-500 dark:text-gray-400">GitHub</h4>
-                      <a href="https://github.com/nirakar24" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                        github.com/nirakar24
+                      <a href={resumeData.github} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                        {displayUrl(resumeData.github)}
                       </a>
                     </div>
                   </div>
@@ -143,7 +146,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h4 className="font-medium text-sm text-gray-500 dark:text-gray-400">Location</h4>
-                      <p>Mumbai, Maharashtra, India</p>
+                      <p>{resumeData.location}</p>
                     </div>
                   </div>
                 </div>
@@ -152,23 +155,23 @@ export default function Contact() {
                   <h4 className="font-medium text-sm text-gray-500 dark:text-gray-400 mb-4">Connect With Me</h4>
                   <div className="flex space-x-4">
                     <a 
-                      href="https://github.com/nirakar24" 
-                      target="_blank" 
+                      href={resumeData.github}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="bg-gray-200 dark:bg-gray-600 p-2 rounded-full hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors"
                     >
                       <Github className="h-5 w-5 text-gray-700 dark:text-gray-300" />
                     </a>
                     <a 
-                      href="https://www.linkedin.com/in/nirakar-jena-ab12b518b/" 
-                      target="_blank" 
+                      href={resumeData.linkedin}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="bg-gray-200 dark:bg-gray-600 p-2 rounded-full hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors"
                     >
                       <Linkedin className="h-5 w-5 text-gray-700 dark:text-gray-300" />
                     </a>
                     <a 
-                      href="mailto:nirakarjena249@gmail.com"
+                      href={`mailto:${resumeData.email}`}
                       className="bg-gray-200 dark:bg-gray-600 p-2 rounded-full hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors"
                     >
                       <Mail className="h-5 w-5 text-gray-700 dark:text-gray-300" />

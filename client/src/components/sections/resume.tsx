@@ -6,13 +6,6 @@ import { Download, Briefcase, GraduationCap, Award, Check, Mail, Github, Linkedi
 import { resumeData } from "@/data/resume";
 
 export default function Resume() {
-  const handleDownload = () => {
-    // Google Docs link that forces PDF export
-    // const googleDocsUrl = "https://docs.google.com/document/d/1UX-PhHQLdQh0S10-ZUknPgfI1g7pBMfH5QRi2zZZF0E/export?format=pdf";
-    const googleDocsUrl = "https://drive.google.com/file/d/17ICjNY6_zt33YlyKAwDoEu5cyCB3_iTK/export?format=pdf";
-    window.open(googleDocsUrl, '_blank');
-  };
-
   return (
     <div className="py-16 container mx-auto px-6">
       <h2 className="text-3xl font-bold text-center mb-4">Resume</h2>
@@ -34,7 +27,7 @@ export default function Resume() {
               <h3 className="text-xl font-bold">{resumeData.name} - {resumeData.title}</h3>
               <div className="flex flex-col sm:flex-row gap-4 mt-4">
                 <a
-                  href="/Nirakar_Jena_Resume.pdf"
+                  href={resumeData.resumePdf}
                   download
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
@@ -42,7 +35,7 @@ export default function Resume() {
                   Download PDF
                 </a>
                 <a
-                  href="https://drive.google.com/file/d/17ICjNY6_zt33YlyKAwDoEu5cyCB3_iTK/view?usp=sharing"
+                  href={resumeData.resumeViewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors"

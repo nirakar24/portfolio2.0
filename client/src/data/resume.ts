@@ -27,10 +27,21 @@ export interface Achievement {
 export interface ResumeData {
   name: string;
   title: string;
+  tagline: string;
+  location: string;
+  photo: string;
+  resumePdf: string;
+  resumeViewUrl: string;
   email: string;
   github: string;
   linkedin: string;
   overview: string;
+  about: {
+    paragraphs: string[];
+    education: string;
+    work: string;
+    loves: [string, string, string]; // frontend, backend, design
+  };
   experiences: Experience[];
   education: Education[];
   achievements: Achievement[];
@@ -45,10 +56,25 @@ export interface ResumeData {
 export const resumeData: ResumeData = {
   name: "Nirakar Jena",
   title: "Software Developer",
+  tagline: "Software Developer specializing in Python, Java, and web technologies",
+  location: "Mumbai, Maharashtra, India",
+  photo: "/dp.jpg",
+  resumePdf: "/Nirakar_Jena_Resume.pdf",
+  resumeViewUrl: "https://drive.google.com/file/d/17ICjNY6_zt33YlyKAwDoEu5cyCB3_iTK/view?usp=sharing",
   email: "nirakarjena249@gmail.com",
   github: "https://github.com/nirakar24",
   linkedin: "https://www.linkedin.com/in/nirakar-jena-ab12b518b/",
   overview: "Software developer with expertise in Python, Java, web development, and cloud technologies. Adept at building scalable web applications, APIs, and implementing machine learning models. Experienced in working with a variety of frameworks and tools like Django, React, and AWS.",
+  about: {
+    paragraphs: [
+      "I'm a software developer with expertise in Python, Java, web development, and cloud technologies. I'm passionate about building scalable web applications, APIs, and implementing machine learning models.",
+      "I'm currently pursuing a Bachelor of Engineering in Artificial Intelligence and Data Science at Datta Meghe College of Engineering, Navi Mumbai, where I've been developing my skills in various programming languages and frameworks.",
+      "As a freelance web developer, I've collaborated with clients to understand their business requirements and delivered high-quality, scalable solutions. When I'm not coding, I enjoy exploring food, astronomy, technology, and playing video games."
+    ],
+    education: "B.E. in AI & Data Science (Ongoing)",
+    work: "Freelance Web Developer (2023-2024)",
+    loves: ["Modern JavaScript (React, Next.js)", "Backend Development (Node.js)", "UI/UX Design"]
+  },
   experiences: [
     {
       title: "Freelance Web Developer",

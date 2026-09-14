@@ -8,6 +8,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { resumeData } from "@/data/resume";
 
 interface HeroProps {
   onViewProjects: () => void;
@@ -17,7 +18,7 @@ interface HeroProps {
 export default function Hero({ onViewProjects, onContact }: HeroProps) {
   const [typedText, setTypedText] = useState("");
   const [showCursor, setShowCursor] = useState(true);
-  const fullText = "Software Developer specializing in Python, Java, and web technologies";
+  const fullText = resumeData.tagline;
 
   // Text typing animation effect
   useEffect(() => {
@@ -77,7 +78,8 @@ export default function Hero({ onViewProjects, onContact }: HeroProps) {
   };
   
   // Letter animation for name
-  const nameArray = "Hi, I'm Nirakar Jena".split("");
+  const greeting = "Hi, I'm ";
+  const nameArray = (greeting + resumeData.name).split("");
   const nameVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -146,8 +148,7 @@ export default function Hero({ onViewProjects, onContact }: HeroProps) {
               <motion.span
                 key={index}
                 variants={letterVariants}
-                className={letter === 'N' || letter === 'i' || letter === 'r' || letter === 'a' || letter === 'k' || letter === 'a' || letter === 'r' || letter === 'J' || letter === 'e' || letter === 'n' || letter === 'a' ? 
-                  "inline-block text-primary" : "inline-block"}
+                className={index >= greeting.length ? "inline-block text-primary" : "inline-block"}
               >
                 {letter === ' ' ? '\u00A0' : letter}
               </motion.span>
@@ -216,19 +217,19 @@ export default function Hero({ onViewProjects, onContact }: HeroProps) {
           {[
               { 
                 icon: <Github size={24} />, 
-                href: "https://github.com/nirakar24", 
+                href: resumeData.github,
                 label: "GitHub",
                 tooltip: "Visit my GitHub profile"
               },
               { 
                 icon: <Linkedin size={24} />, 
-                href: "https://www.linkedin.com/in/nirakar-jena-ab12b518b/", 
+                href: resumeData.linkedin,
                 label: "LinkedIn",
                 tooltip: "Connect with me on LinkedIn"
               },
               { 
                 icon: <Mail size={24} />, 
-                href: "mailto:nirakarjena249@gmail.com", 
+                href: `mailto:${resumeData.email}`,
                 label: "Email",
                 tooltip: "Send me an email"
               }

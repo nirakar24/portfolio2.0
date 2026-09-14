@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { resumeData } from "@/data/resume";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -9,7 +10,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-4 md:mb-0">
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              &copy; {year} Nirakar Jena. All rights reserved.
+              &copy; {year} {resumeData.name}. All rights reserved.
             </p>
           </div>
           <div className="flex items-center space-x-4">
@@ -32,7 +33,7 @@ export default function Footer() {
               Projects
             </Link>
             <a
-              href="https://drive.google.com/file/d/1_DCuaxJLeBsDyXmgPidMqmTRka0mJIkY/view?usp=sharing"
+              href={resumeData.resumeViewUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors"
