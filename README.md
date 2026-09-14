@@ -8,7 +8,7 @@ A modern, responsive personal portfolio website built with React, TypeScript, an
 - 🌓 Dark/Light mode toggle
 - ⚡ Fast page loads with Vite
 - 📱 Fully responsive design
-- 🔥 Server-side contact form with EmailJS
+- 🔥 Contact form with EmailJS (no backend needed)
 - 💻 Project showcase
 - 📄 Downloadable resume
 - ✨ Smooth animations and transitions
@@ -60,11 +60,9 @@ npm run build
 │   ├── src/
 │   │   ├── components/
 │   │   ├── pages/
-│   │   ├── data/
-│   │   └── styles/
+│   │   └── data/        # resume.ts, projects.ts, skills.ts: edit these
 │   └── public/
-└── server/
-    └── index.ts
+└── theme.json           # primary color, radius, light/dark
 ```
 
 ## Contributing
