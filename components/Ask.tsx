@@ -5,7 +5,7 @@ import { ask, followUps, type Answer } from '@/lib/ask'
 import { EMAIL } from '@/lib/site'
 
 const IDEAS = ['Which project should I open first?', 'What is Rika?', 'What was the hardest one?', 'Who is Nirakar?']
-const NONE: Answer = { text: 'I don’t know that one, sorry. Nirakar will.', about: 'your work' }
+const NONE: Answer = { text: 'I’m not sure about that one. I mostly know Nirakar’s projects, so try me on those.', about: 'your work' }
 type Turn = { question: string; answer: Answer; waiting?: boolean }
 
 async function fromAI(question: string, last?: string): Promise<string | null> {
@@ -45,7 +45,9 @@ export function Ask() {
 
   return (
     <>
-      <button type="button" className="ask-open" onClick={open}>Ask</button>
+      <button type="button" className="ask-open" aria-label="Ask Nirakar’s assistant" title="Ask me anything" onClick={open}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-2.7A7.5 7.5 0 1 1 20 11.5Z" /><path d="M9.2 11.5h.01M12.5 11.5h.01M15.8 11.5h.01" /></svg>
+      </button>
       <dialog ref={box} className="ask" aria-labelledby="ask-title" onClick={e => { if (e.target === box.current) close() }}>
         <div className="ask-in">
           <div className="titlebar"><b id="ask-title">Nirakar’s assistant</b><button type="button" className="chip" onClick={close}>Close</button></div>

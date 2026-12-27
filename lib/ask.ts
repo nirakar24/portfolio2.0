@@ -41,8 +41,9 @@ const ASKS: [RegExp, Topic | 'made' | 'link' | 'how'][] = [
 ]
 
 // The words that carry a question's meaning, cut down so that "films" also finds "film".
-const PLAIN = new Set('the and for are you your was were what whats does did how who which this that these can could would should tell show know about used use uses like have has had get give please some something any anything more really just explain describe project projects app thing one its it\'s with from into there here nirakar they them not but all long much many kind sort very good'.split(' '))
-const content = (s: string) => new Set((s.toLowerCase().match(/[a-z0-9#+']+/g) ?? []).filter(w => (w.length > 2 || w === 'ai') && !PLAIN.has(w)).map(w => (w.length > 3 ? w.replace(/(ing|ed|es|s)$/, '') : w)))
+const PLAIN = new Set('the and for are you your was were what whats does did how who which this that these can could would should tell show know about used use uses like have has had get give please some something any anything more really just explain describe project projects app thing one its it\'s with from into there here nirakar they them not but all long much many kind sort very good time something build built made read'.split(' '))
+const meaningful = (s: string) => (s.toLowerCase().replace(/['’]s\b/g, '').match(/[a-z0-9#+']+/g) ?? []).filter(w => (w.length > 2 || w === 'ai') && !PLAIN.has(w))
+const content = (s: string) => new Set(meaningful(s).map(w => (w.length > 3 ? w.replace(/(ing|ed|es|s)$/, '') : w)))
 
 /** The line of a project's that shares the most words with the question, if any does. */
 function closest(c: Case, question: string) {
@@ -82,6 +83,7 @@ const has = (text: string, tool: string) => new RegExp(`(^|[^a-z0-9.#+])${tool.t
 
 const work = { label: 'See the projects', href: '/#work' }
 const SMALL_TALK: [RegExp, Answer][] = [
+  [/\b(salary|ctc|wages?|income|earn(s|ing|ings)?|net worth|rich|charge|married|are you single|wife|husband|girlfriend|boyfriend|religio\w*|caste|politic\w*|password|how (old|tall) (are|is) (you|nirakar)|(your|nirakar's) (age|address|birthday|family|weight|height)|where (do|does) (you|nirakar) live)\b/, { text: 'That’s a personal one, so I’ll leave it to Nirakar. I’m much better on the projects.', from: work, about: 'something on your portfolio' }],
   [/^(hi|hello|hey|yo|namaste|good (morning|afternoon|evening))\b(?!.*\b(what|who|how|which|can|does|is)\b)/, { text: 'Hello! Nice to have you here. Pick a project and I’ll tell you about it.', about: 'your work' }],
   [/\bhow are you\b|\bhow( i|.?)s it going\b|\bwhat.?s up\b/, { text: 'Doing well, thanks. It’s quiet in here, so ask me about any of the projects.', about: 'your work' }],
   [/^(thanks?|thank you|thx|cool|nice|great|awesome|ok(ay)?|bye|goodbye)\b/, { text: 'Any time. Have a look around, and shout if something catches your eye.', about: 'your work' }],
@@ -93,7 +95,7 @@ const SMALL_TALK: [RegExp, Answer][] = [
 const GENERAL: [RegExp, Answer][] = [
   [/\b(hardest|toughest|biggest challenge|most (difficult|complex|complicated|challenging|ambitious))\b/, { text: 'CyberFeed was one of the hardest. There was a lot to figure out along the way.', from: page(project('cyberfeed')), about: 'CyberFeed', slug: 'cyberfeed' }],
   [/\b(first (project|thing|program|app)|(start|began|begin|learn)\w* (to )?(program|cod)\w*|get into)\b/, { text: 'A music player, back in March 2022. Nirakar loves music and wanted a first project that was fun to use.', from: { label: 'See the whole journey', href: '/#journey' }, about: 'how you learned' }],
-  [/\b(open|start|see|look|try|check)\w* (at )?first\b|\b(best|favou?rite|coolest|recommend\w*|proud|most (useful|interesting|impressive)|where (do|should) i start)\b/, { text: 'Start with RepoScope if you like code, or Rika if you like gadgets. You can’t go wrong with either.', from: work, about: 'your projects' }],
+  [/\b(open|start|see|look|try|check)\w* (at )?first\b|\b(best|favou?rite|coolest)( (one|project|work|thing|app)\b|$)|\b(proud|you recommend|recommend (me )?(a|one)|most (useful|interesting|impressive)|where (do|should) i start)\b/, { text: 'Start with RepoScope if you like code, or Rika if you like gadgets. You can’t go wrong with either.', from: work, about: 'your projects' }],
   [/\b(resume|résumé|cv)\b/, { text: 'There’s no résumé here, but the experience section tells the same story.', from: { label: 'See experience', href: '/#experience' }, about: 'your experience' }],
   [/\b(jobs?|works? (as|at|for)|where (do|does) \w+ work|experience|career|company|employ\w*|day job|do for a living)\b/, { text: 'Nirakar is a software engineer, and has been building websites for clients on the side since 2023.', from: { label: 'See experience', href: '/#experience' }, about: 'your experience', fixed: true }],
   [/\b(latest|newest|most recent|working on|these days|right now|currently|lately)\b/, { text: 'Electronics, lately. Rika is the newest project here.', from: page(project('rika')), about: 'Rika', slug: 'rika' }],
@@ -169,8 +171,11 @@ export function ask(question: string, talk: Talk = {}): Answer | null {
   if (general) return general
 
   // Nothing matched by name or topic, so search the site, then the assistant's own lines, for the closest project.
-  const hit = rank(q, 6).find(h => h.share >= 45 && h.href.startsWith('/work/'))
+  // Most of the words must fit it. One loose match would answer "write me a poem" with a project.
+  const asked = [...new Set(meaningful(q))]
+  const hit = rank(asked.join(' '), 6).find(h => h.share >= 45 && h.href.startsWith('/work/')
+    && asked.filter(w => rank(w, 99).some(r => r.href === h.href)).length > asked.length / 2)
   const found = cases.find(c => `/work/${c.slug}` === hit?.href)
-    ?? cases.map(c => ({ c, ...closest(c, q) })).filter(m => m.score > 1 && m.score >= m.asked / 2).sort((a, b) => b.score - a.score)[0]?.c
+    ?? cases.map(c => ({ c, ...closest(c, q) })).filter(m => m.score > 1 && m.score > m.asked / 2).sort((a, b) => b.score - a.score)[0]?.c
   return found ? tell(found, talk) : null
 }

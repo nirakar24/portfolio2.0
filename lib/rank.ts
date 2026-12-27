@@ -14,7 +14,7 @@ const DOCS: Doc[] = [
   { src: 'rika/firmware', text: 'MicroPython firmware for a desk companion on a Raspberry Pi Pico W.', tags: 'electronics hardware gadget embedded iot python bluetooth', href: '/work/rika' },
   { src: 'rika/enclosure', text: 'A device case designed in OpenSCAD for 3D printing and laser cutting.', tags: 'electronics hardware 3d design', href: '/work/rika' },
   { src: 'flixio/recommend', text: 'Recommends films by comparing their descriptions with TF-IDF and cosine similarity.', tags: 'ai machine learning ml recommendation recommender movie python django scikit-learn nlp', href: '/work/flixio' },
-  { src: 'loglens/tui', text: 'A terminal app for browsing and filtering Linux system logs, published on the AUR.', tags: 'linux arch cli python tool logs textual package open source', href: '/work/loglens' },
+  { src: 'loglens/tui', text: 'A terminal app for browsing and filtering Linux system logs, published on the AUR.', tags: 'linux arch cli python tool log logs files textual package open source', href: '/work/loglens' },
   { src: 'cyberfeed/analyser', text: 'Matches cyber incidents to known attack techniques.', tags: 'security cyber threat crawler scraping django flask python', href: '/work/cyberfeed' },
   { src: 'experience/engineer', text: 'Full-stack applications at work with React, .NET and RabbitMQ.', tags: 'job professional experience c# dotnet', href: '/#experience' },
   { src: 'about/education', text: 'B.E. in Artificial Intelligence and Data Science, University of Mumbai, 2021 to 2025.', tags: 'degree college education study ai university', href: '/#experience' },
@@ -23,7 +23,7 @@ const DOCS: Doc[] = [
 
 const STOP = new Set('a an and are the you your do does did how what which with for in of to is have can on me i show any handle use used know about'.split(' '))
 const tokens = (s: string) =>
-  (s.toLowerCase().match(/[a-z0-9#.+]+/g) ?? [])
+  (s.toLowerCase().replace(/['’]s\b/g, '').match(/[a-z0-9#.+]+/g) ?? [])
     .map(w => w.replace(/^\.+|\.+$/g, ''))
     .filter(w => w && !STOP.has(w))
     .map(w => (w.length > 4 ? w.replace(/(ing|s)$/, '') : w))

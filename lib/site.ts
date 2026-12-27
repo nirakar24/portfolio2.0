@@ -146,7 +146,7 @@ export const projects: Project[] = [
     task: 'Start a focus session',
     summary: 'My first electronics build: a small desk companion that answers phone calls, shows messages, controls music, runs focus sessions and reacts to my code builds.',
     stack: 'Raspberry Pi Pico W, MicroPython, Bluetooth LE, C#, OpenSCAD',
-    links: [],
+    links: [{ label: 'View the code', href: 'https://github.com/nirakar24/Rika' }],
     headline: 'Rika is a desk companion I built to learn electronics',
     intro: 'A palm-sized device with a screen, a knob and a buzzer. It connects to my phone over Bluetooth for calls and messages, controls music on the phone and the laptop, runs focus sessions and reacts when my code builds or breaks.',
     facts: [['Board', 'Raspberry Pi Pico W'], ['Memory and storage', '264 KB of memory, 2 MB of flash'], ['Screen', '1.3-inch OLED, 128 by 64 pixels'], ['Controls', 'Knob with a button, touch pad on top'], ['Connections', 'Bluetooth LE to the phone, USB to the laptop'], ['Sound and time', 'Buzzer, and a clock with its own battery'], ['Case', '3D-printed in black PETG'], ['Code', 'MicroPython and C#']],

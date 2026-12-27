@@ -114,7 +114,13 @@ test('the assistant is short, plain and points to a page', () => {
   assert.match(said('Which project should I open first?'), /RepoScope.*Rika/)
   assert.match(said('are you a real person?'), /small program/) // it never pretends to be human
   assert.match(said('hey, who is nirakar?'), /software engineer/)
-  for (const q of ['salary expectations?', 'what is the weather', 'should I hire you?', 'the weather today', 'where are you from?', '???']) assert.equal(ask(q), null, q)
+  // Personal questions get one polite line, and nothing off-topic is answered with a project.
+  for (const q of ['Hello, what’s your salary?', "what's your salary", 'expected ctc', 'how much do you earn', 'are you married', 'how old is nirakar', "what's your religion", "what's your address"]) assert.match(said(q), /personal one/, q)
+  assert.equal(ask('something to read log files')?.slug, 'loglens')
+  assert.equal(ask('what did you build with electronics')?.slug, 'rika')
+  assert.equal(ask('does it recommend films')?.slug, 'flixio')
+  for (const q of ["what's the weather", 'write me a poem', 'play a song', 'open youtube', 'what time is it', 'best movie', "who's the prime minister", 'what’s 2+2', 'solve my homework']) assert.equal(ask(q), null, q)
+  for (const q of ['what is the weather', 'should I hire you?', 'the weather today', 'where are you from?', '???']) assert.equal(ask(q), null, q)
   const all = cases.flatMap(c => ['what is', 'how does it work', 'how do I install', 'who built', 'github link for', 'what is the tech stack of'].map(q => ask(`${q} ${c.name}`)!))
   for (const a of all) {
     assert.ok(a.text.length < 170 && a.from, a.text)

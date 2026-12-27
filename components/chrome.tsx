@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { EMAIL, GITHUB, LINKEDIN, PHONE } from '@/lib/site'
-import { Ask } from './Ask'
 import { CopyEmail } from './CopyEmail'
 import { Out } from './Out'
 import { ThemeToggle } from './ThemeToggle'
@@ -12,11 +11,12 @@ export function Header() {
       <nav aria-label="Main">
         <Link href="/#work">Work</Link>
         <Link href="/#about">About</Link>
+        <Link href="/#journey">Journey</Link>
         <Link href="/#experience">Experience</Link>
         <Out href={GITHUB}>GitHub</Out>
         <Link href="/#contact">Contact</Link>
       </nav>
-      <div className="top-end"><ThemeToggle /><Ask /></div>
+      <ThemeToggle />
     </header>
   )
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Host_Grotesk, JetBrains_Mono, Noto_Sans_Devanagari } from 'next/font/google'
+import { Ask } from '@/components/Ask'
 import { DESCRIPTION, SITE_URL } from '@/lib/site'
 import { BAR, REMEMBER } from '@/lib/theme'
 import './globals.css'
@@ -25,6 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: REMEMBER }} />
         <a className="skip" href="#main">Skip to content</a>
         {children}
+        <Ask />
       </body>
     </html>
   )
