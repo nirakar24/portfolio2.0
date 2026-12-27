@@ -1,6 +1,6 @@
 # Portfolio
 
-My portfolio site, live at [nirakar24.vercel.app](https://nirakar24.vercel.app). Each project is a small working demo in an app window, with a case study behind it.
+My portfolio site, live at [nirakarjena.vercel.app](https://nirakarjena.vercel.app). Each project is a small working demo in an app window, with a case study behind it.
 
 ![The home page in the dark theme, with the projects open as app windows](docs/home.webp)
 

@@ -1,4 +1,4 @@
-export const SITE_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? 'nirakar24.vercel.app'}`
+export const SITE_URL = 'https://nirakarjena.vercel.app'
 export const EMAIL = 'nirakarjena249@gmail.com'
 export const PHONE = '+91 74002 85472'
 export const GITHUB = 'https://github.com/nirakar24'
