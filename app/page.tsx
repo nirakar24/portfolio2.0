@@ -14,7 +14,7 @@ const person = {
 }
 
 function Shot({ slug }: { slug: string }) {
-  const shot = shots[slug]?.find(s => s.file === slug) ?? shots[slug]?.[0]
+  const shot = shots[slug]?.[0]
   return shot && <Image className="shot" src={`/shots/${shot.file}.webp`} width={2560} height={1600} quality={90} sizes="(max-width: 800px) 100vw, 640px" alt={shot.alt} />
 }
 
