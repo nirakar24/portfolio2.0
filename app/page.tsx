@@ -8,6 +8,8 @@ import { cases, DESCRIPTION, EMAIL, GITHUB, journey, LINKEDIN, more, shots, SITE
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
+// Google takes the site's name in search results from this.
+const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Nirakar Jena', alternateName: 'Nirakar', url: `${SITE_URL}/` }
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: 'Nirakar Jena', url: SITE_URL, email: EMAIL,
   description: DESCRIPTION, jobTitle: 'Software Engineer', sameAs: [GITHUB, LINKEDIN],
@@ -21,7 +23,7 @@ function Shot({ slug }: { slug: string }) {
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([site, person]) }} />
       <div className="lit">
         <Header />
         <section id="main" className="wrap-in hero">
