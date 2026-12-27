@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   openGraph: { type: 'website', siteName: 'Nirakar Jena', title, description: DESCRIPTION },
   twitter: { card: 'summary_large_image' },
+  verification: { google: 'gyM_PMpsCzStN4G09BkhAZ5c8C97zJilEECzvCusHS4' },
 }
 export const viewport: Viewport = { themeColor: BAR.dark }
 
