@@ -64,7 +64,7 @@ export const shots: Record<string, Shot[] | undefined> = {
     { file: 'rika', alt: 'Rika, a small matte black desk device with a glossy front, the Curse Form on its screen and a knob in a grey ring.', note: 'Rika in her Curse Form, waiting for me to get back to work.' },
     { file: 'rika-close', alt: 'Rika’s front up close, with a focus timer on the screen beside the metal-edged knob.', note: 'Up close, during a focus session.' },
     { file: 'rika-inside', alt: 'Rika from behind with the back cover off: the screen board against the front, and the Pico W, clock and buzzer on the floor of the case.', note: 'From the back with the cover off, so you can see where each board sits. The wiring is left out.' },
-    { file: 'rika-screens', alt: 'Four of Rika’s screens: idle, focus timer, build failed and system use.', note: 'Four of her screens: waiting, a focus session, a failed build and system use.' },
+    { file: 'rika-six', alt: 'Six of Rika’s screens: idle, build failed, incoming call, music player, focus timer and system use.', note: 'Six of her screens: waiting, a failed build, a phone call, music, a focus session and system use.' },
   ],
   creatorsaga: [{ file: 'creatorsaga', alt: 'The top of the CreatorSaga home page.', note: '' }],
 }
