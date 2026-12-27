@@ -1,0 +1,184 @@
+[
+ {
+  "slug": "marvel-for-absolute-beginners",
+  "title": "Marvel for Absolute Beginners",
+  "difficulty": "BEGINNER",
+  "tags": [
+   "interest:EVERYTHING",
+   "interest:AVENGERS",
+   "interest:STREET",
+   "interest:XMEN",
+   "goal:FIRST_COMIC",
+   "goal:UNDERSTAND"
+  ],
+  "continuity": "earth-616",
+  "audience": "Anyone who knows Marvel from movies or shows",
+  "issueCount": 42
+ },
+ {
+  "slug": "civil-war-saga",
+  "title": "Civil War Saga",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:AVENGERS",
+   "interest:STREET",
+   "goal:EVENTS"
+  ],
+  "continuity": "earth-616",
+  "audience": "Readers who enjoyed Captain America: Civil War",
+  "issueCount": 30
+ },
+ {
+  "slug": "x-men-reading-journey",
+  "title": "X-Men Reading Journey",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:XMEN",
+   "goal:CHARACTERS",
+   "goal:UNDERSTAND"
+  ],
+  "continuity": "earth-616",
+  "audience": "Fans of the X-Men films and animated series",
+  "issueCount": 27
+ },
+ {
+  "slug": "cosmic-marvel-journey",
+  "title": "Cosmic Marvel Journey",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:COSMIC",
+   "interest:VILLAINS",
+   "goal:EVENTS",
+   "goal:UNDERSTAND"
+  ],
+  "continuity": "earth-616",
+  "audience": "Fans of Guardians of the Galaxy and Thanos",
+  "issueCount": 35
+ },
+ {
+  "slug": "daredevil-born-again",
+  "title": "Daredevil: Born Again",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:STREET",
+   "goal:CHARACTERS"
+  ],
+  "continuity": "earth-616",
+  "audience": "Fans of street-level crime stories",
+  "issueCount": 7
+ },
+ {
+  "slug": "infinity-gauntlet",
+  "title": "Infinity Gauntlet",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:COSMIC",
+   "interest:VILLAINS",
+   "goal:EVENTS"
+  ],
+  "continuity": "earth-616",
+  "audience": "Event readers",
+  "issueCount": 6
+ },
+ {
+  "slug": "avengers-disassembled",
+  "title": "Avengers Disassembled",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:AVENGERS",
+   "goal:EVENTS"
+  ],
+  "continuity": "earth-616",
+  "audience": "Event readers",
+  "issueCount": 5
+ },
+ {
+  "slug": "house-of-m",
+  "title": "House of M",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:XMEN",
+   "interest:MULTIVERSE",
+   "goal:EVENTS"
+  ],
+  "continuity": "earth-616",
+  "audience": "Event readers",
+  "issueCount": 8
+ },
+ {
+  "slug": "annihilation",
+  "title": "Annihilation",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:COSMIC",
+   "goal:EVENTS"
+  ],
+  "continuity": "earth-616",
+  "audience": "Cosmic and Guardians of the Galaxy fans",
+  "issueCount": 23
+ },
+ {
+  "slug": "planet-hulk-and-world-war-hulk",
+  "title": "Planet Hulk & World War Hulk",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:AVENGERS",
+   "goal:EVENTS",
+   "goal:CHARACTERS"
+  ],
+  "continuity": "earth-616",
+  "audience": "Hulk fans and Thor: Ragnarok viewers",
+  "issueCount": 19
+ },
+ {
+  "slug": "secret-invasion",
+  "title": "Secret Invasion",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:AVENGERS",
+   "goal:EVENTS"
+  ],
+  "continuity": "earth-616",
+  "audience": "Event readers",
+  "issueCount": 8
+ },
+ {
+  "slug": "siege",
+  "title": "Siege",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:AVENGERS",
+   "goal:EVENTS"
+  ],
+  "continuity": "earth-616",
+  "audience": "Event readers",
+  "issueCount": 4
+ },
+ {
+  "slug": "avengers-vs-x-men",
+  "title": "Avengers vs. X-Men",
+  "difficulty": "INTERMEDIATE",
+  "tags": [
+   "interest:AVENGERS",
+   "interest:XMEN",
+   "goal:EVENTS"
+  ],
+  "continuity": "earth-616",
+  "audience": "Readers who know both teams a little",
+  "issueCount": 13
+ },
+ {
+  "slug": "infinity-2013",
+  "title": "Infinity (2013)",
+  "difficulty": "ADVANCED",
+  "tags": [
+   "interest:AVENGERS",
+   "interest:COSMIC",
+   "interest:VILLAINS",
+   "goal:EVENTS"
+  ],
+  "continuity": "earth-616",
+  "audience": "Readers following Hickman's Avengers",
+  "issueCount": 17
+ }
+]

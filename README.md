@@ -1,78 +1,44 @@
-# Personal Portfolio 2.0
+# Portfolio
 
-A modern, responsive personal portfolio website built with React, TypeScript, and Tailwind CSS. Features a clean design, dark mode support, and smooth animations.
+My portfolio site, live at [nirakar24.vercel.app](https://nirakar24.vercel.app). Each project is a small working demo in an app window, with a case study behind it.
 
-## Features
+![The home page in the dark theme, with the projects open as app windows](docs/home.webp)
 
-- 🎨 Modern UI with Tailwind CSS
-- 🌓 Dark/Light mode toggle
-- ⚡ Fast page loads with Vite
-- 📱 Fully responsive design
-- 🔥 Contact form with EmailJS (no backend needed)
-- 💻 Project showcase
-- 📄 Downloadable resume
-- ✨ Smooth animations and transitions
+<table>
+  <tr>
+    <td width="50%"><img src="docs/rika.webp" alt="Rika's page, with a working version of her focus screen"><br>Each project has its own page and a demo you can try.</td>
+    <td width="50%"><img src="docs/loglens.webp" alt="LogLens's page, with sample logs to search and filter"><br>The LogLens demo uses the tool's real filter rules.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/light.webp" alt="The home page in the light theme"><br>There's a light theme too.</td>
+    <td width="50%"><img src="docs/assistant.webp" alt="The assistant answering a question about Rika"><br>A small assistant answers questions about the projects.</td>
+  </tr>
+</table>
 
-## Tech Stack
+## Run it
 
-- React
-- TypeScript
-- Tailwind CSS
-- Vite
-- EmailJS
-- Framer Motion
-- Shadcn/ui
+Built with Next.js, React and TypeScript. The only other runtime package is Anime.js, for the diagram on Rika's page.
 
-## Getting Started
-
-1. Clone the repository:
-```bash
-git clone https://github.com/nirakar24/portfolio2.0.git
-cd portfolio2.0
-```
-
-2. Install dependencies:
 ```bash
 npm install
-```
-
-3. Create a `.env` file in the root directory and add your EmailJS credentials:
-```env
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
-4. Start the development server:
-```bash
-npm run dev
-```
-
-5. Build for production:
-```bash
+npm run dev        # http://localhost:3000
+npm test           # demo logic and content checks
 npm run build
 ```
 
-## Project Structure
+- `lib/site.ts` holds all the text: projects, case studies, skills and links.
+- `components/apps.tsx` holds the demos.
+- `components/Ask.tsx` is the assistant. Its answers are written by hand in `lib/knowledge.ts`, and `lib/ask.ts` picks the right one.
+- `app/globals.css` holds both themes as colour variables. Dark is the default, and `components/ThemeToggle.tsx` switches and remembers.
+- `lib/` also holds the logic behind the demos, most of it ported from the projects themselves.
+- `public/shots` holds the project screenshots, and `shots` in `lib/site.ts` describes them.
+
+## AI answers (optional)
+
+The assistant works without any setup. To have Google Gemini write its answers from the same facts, put a key in `.env.local`, which git ignores, or in the host's environment settings:
 
 ```
-├── client/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── data/        # resume.ts, projects.ts, skills.ts: edit these
-│   └── public/
-└── theme.json           # primary color, radius, light/dark
+GEMINI_API_KEY=your-key
 ```
 
-## Contributing
-
-Feel free to submit issues and enhancement requests!
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Author
-
-Nirakar Jena 
+`lib/ask-ai.ts` keeps the key and the rules on the server, and drops any reply that adds a name or number of its own. The written answer is shown whenever Gemini is slow, busy or over its limit. Google's free tier can't be used for visitors in the EEA, Switzerland or the UK, so on Vercel only the countries listed in that file get AI answers.
